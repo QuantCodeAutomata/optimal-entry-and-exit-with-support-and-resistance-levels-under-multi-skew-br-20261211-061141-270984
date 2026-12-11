@@ -176,3 +176,29 @@ def solve_support_above(beta_L: float, L: float, H: float, beta_H: float, c=None
         raise RuntimeError(f"regime B': expected one root of (27), found {len(cand)}")
     a, b, res = cand[0]
     return SupportResistance("B'", (a, b), cor, res)
+
+
+def continue_roots(beta_L: float, beta_H: float, H_targets, L: float = 1.0, c=None) -> dict:
+    """Root (a, b, residual) of (27) at each target H, continued in H from H_c where (a_1, b_2) is a root.
+
+    None where the continued branch no longer satisfies a < L < H < b.
+    """
+    c = c or consts()
+    a_1 = L * band_unit(beta_L)[0]
+    b_H_hat = band_unit(beta_H)[1]
+    Hc = critical_separation(beta_L, beta_H, L)
+    out: dict = {}
+    for direction in (-1, 1):
+        targets = sorted((h for h in H_targets if (h - Hc) * direction > 0), key=lambda h: direction * (h - Hc))
+        H_prev, guess, alive = Hc, (a_1, Hc * b_H_hat), True
+        for h in targets:
+            r = None
+            for H_step in np.linspace(H_prev, h, max(2, int(abs(h - H_prev) / 0.01) + 1))[1:] if alive else []:
+                r = solve_27(L, beta_L, H_step, beta_H, guess, c)
+                if r is None:  # the branch leaves the admissible set a < L < H < b
+                    alive = False
+                    break
+                guess = r[:2]
+            out[h] = r if alive else None
+            H_prev = h
+    return out

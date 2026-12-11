@@ -71,7 +71,7 @@ EXP6_DOMINATION_GRID_N = 20001  # grid points on (a, b) for the domination test
 EXP7_TABLE3_BETA_L = 0.90  # support coefficient of Table 3
 EXP7_TABLE3_ROWS = ((1.60, -0.30), (1.15, -0.20), (1.15, -0.50))  # (H, beta_H) of Table 3
 EXP7_TABLE4_ROWS = ((3.0, 0.9, 0.9), (3.0, 0.5, 0.9), (1.3, 0.9, 0.3), (2.2, 0.7, 0.8))  # (H, beta_L, beta_H) of Table 4
-EXP7_CONTACT_TOL = 1e-9  # absolute tolerance on P - W_hat for a contact (not specified in the paper)
+ENTRY_ZERO_TOL = 1e-12  # |W_c| below this is rounding error of v - g and is treated as 0 (not specified in the paper)
 
 # ---------------------------------------------------------------- exp_8 (Theorem 5.2, costs)
 EXP8_N_CONFIGS = 95  # random configurations (Appendix B)

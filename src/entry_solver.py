@@ -4,6 +4,7 @@ from typing import NamedTuple
 
 import numpy as np
 
+from src import config
 from src.exit_solver import ExitSolution, band_value
 from src.hull import upper_hull
 from src.model import Fundamental, coordinate_F, phi, psi
@@ -49,6 +50,7 @@ class EntrySolution(NamedTuple):
 def solve_entry_brute(sol: ExitSolution, eps: float = 0.0, eps_prime: float = 0.0, eps0: float = 0.0) -> EntrySolution:
     """Brute-force entry value V_c = phi_r (P o F), P the least non-negative concave majorant of W_c / phi_r."""
     W = cost_premium(sol.v, sol.x, eps, eps_prime, eps0)
+    W = np.where(np.abs(W) <= config.ENTRY_ZERO_TOL, 0.0, W)  # v - g is zero off the bands up to rounding
     ph = phi(sol.f, sol.x)
     W_hat = W / ph
     P, contacts = nonneg_majorant(sol.y, W_hat)

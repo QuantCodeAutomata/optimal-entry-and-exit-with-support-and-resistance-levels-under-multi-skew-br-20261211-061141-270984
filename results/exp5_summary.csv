@@ -1,0 +1,2 @@
+a_2,b_2,b_L,V_prime_L,beta_star_L,max_abs_diff_brute_cases,max_abs_diff_brute_scan,scan_a_strictly_decreasing_in_beta_L,scan_a_in_a2_L,scan_b_in_bL_b2,regime_C_same_band_for_all_beta_L_below_threshold,regime_C_max_vprime_gap_to_VpL,regime_C_ineq20_holds,regime_A_band
+0.7503127467,1.758481883,1.748662948,1.907685513,-0.3121677048,1.219691135e-05,1.29109559e-05,True,True,True,True,9.310330285e-11,True,"(1.028288, 1.385016)"

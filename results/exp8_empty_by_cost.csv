@@ -1,0 +1,9 @@
+cost,level,empty_fraction
+eps,0,0.4
+eps,0.01,0.4
+eps,0.03,0.4666666667
+eps_prime,0,0.375
+eps_prime,0.01,0.4680851064
+eps0,0,0.375
+eps0,0.01,0.5
+eps0,0.05,0.3870967742

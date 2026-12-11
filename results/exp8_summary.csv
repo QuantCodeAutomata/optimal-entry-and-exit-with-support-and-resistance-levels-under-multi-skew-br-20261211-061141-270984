@@ -1,0 +1,2 @@
+n_configs,contacts_0,contacts_1,contacts_2,contacts_3,max_abs_diff_V,value_tol,all_values_within_tol,contact_sets_equal_all,contacts_subset_of_Zc_all,V_exceeds_W_off_contacts_all,n_Zc_le_n_supports_all,empty_iff_V_zero
+95,40,40,12,3,4.996003611e-16,1e-07,True,True,True,True,True,True

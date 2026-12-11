@@ -1,0 +1,2 @@
+table3_max_abs_diff_V,table3_max_abs_diff_W,table3_entry_all_L,table4_rule_matches_brute_all,table4_max_abs_diff_V,table4_outcomes,entry_subset_of_supports_all
+6.011613429e-11,6.011613429e-11,True,True,4.335509729e-11,"[1.0, 3.0]; [1.0]; [2.2]; [3.0]",True

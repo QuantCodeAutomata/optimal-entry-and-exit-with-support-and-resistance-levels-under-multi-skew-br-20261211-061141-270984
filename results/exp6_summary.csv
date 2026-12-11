@@ -1,0 +1,2 @@
+scan_points,scan_points_below_Hc,scan_points_above_Hc,dominates_iff_H_le_Hc_all,n_mismatches,brute_single_band_iff_H_lt_Hc,max_residual_27,above_Hc_points_with_admissible_root,above_Hc_points_without_admissible_root,above_Hc_points_root_fails_domination
+224,203,21,True,0,True,6.883382753e-15,17,4,17

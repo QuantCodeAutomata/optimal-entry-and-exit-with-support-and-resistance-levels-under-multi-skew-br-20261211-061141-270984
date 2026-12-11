@@ -1,0 +1,2 @@
+w_min,w_max,w_strictly_increasing,max_abs_diff_brute_vs_22,max_scaling_rel_diff,inversion_z_0p3_rounded,inversion_beta_0p3_rounded,max_inversion_z_err_rounded,max_inversion_beta_err_rounded,resistance_beta,resistance_closed_form_band_is_none,resistance_n_bands_brute,resistance_max_abs_v_minus_g
+0.0006247561032,0.2020035561,True,8.940079083e-06,1.176836406e-14,1.000000117,0.3000001938,4.183323692e-07,3.604821598e-07,-0.3,True,0,3.552713679e-15

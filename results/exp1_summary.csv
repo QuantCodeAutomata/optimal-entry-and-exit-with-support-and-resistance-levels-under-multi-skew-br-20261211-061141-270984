@@ -1,0 +1,2 @@
+crossing_matrix_max_violation,max_rel_err_richardson,max_rel_err_formula17,all_signs_ok,all_slopes_decreasing,max_second_relerr
+3.286260153e-14,1.811912487e-11,9.307659288e-16,True,True,4.122594344e-09

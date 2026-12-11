@@ -1,0 +1,2 @@
+n_roots_found_multistart,roots,continued_root_a,continued_root_b,continued_root_residual,min_V_minus_g,argmin_x,dominates
+1,"(0.94180949, 2.84376715, res=9.4e-16)",0.9418094882,2.843767152,9.436895709e-16,-0.1359704821,1.434606719,False

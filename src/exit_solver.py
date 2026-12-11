@@ -126,3 +126,11 @@ def band_ends_on_levels(sol: ExitSolution, band: dict) -> dict:
     """Which ends of the band fall on a level: {'lo': level number or None, 'hi': ...}."""
     pos = {int(i): k for k, i in enumerate(sol.level_idx)}
     return {"lo": pos.get(band["lo_idx"]), "hi": pos.get(band["hi_idx"])}
+
+
+def band_containing(sol: ExitSolution, x: float) -> dict | None:
+    """The band with lo <= x <= hi (closed, so a band ending exactly at the level counts), or None."""
+    for band in sol.bands:
+        if band["lo"] <= x <= band["hi"]:
+            return band
+    return None

@@ -1,0 +1,7 @@
+seed,n_configs,bands_0,bands_1,bands_2,bands_3,support_in_band_all,band_has_support_all,no_support_no_band_all,bounded_bands_all,ends_on_level,ends_on_support,level_end_inequalities_all_ok,smooth_ends,max_smooth_fit_dev,smooth_fit_all_ok
+20261211,261,39,150,68,4,True,True,True,True,94,0,True,502,1.494439137e-05,True
+1,261,26,182,51,2,True,True,True,True,92,0,True,488,1.491304426e-05,True
+2,261,33,165,62,1,True,True,True,True,82,0,True,502,1.496313991e-05,True
+3,261,43,160,58,0,True,True,True,True,78,0,True,474,1.492683168e-05,True
+4,261,23,171,65,2,True,True,True,True,82,0,True,532,1.49727936e-05,True
+5,261,29,172,60,0,True,True,True,True,88,0,True,496,1.496073153e-05,True
