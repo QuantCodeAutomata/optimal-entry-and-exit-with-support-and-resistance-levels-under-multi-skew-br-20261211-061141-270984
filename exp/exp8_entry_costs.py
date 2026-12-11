@@ -40,6 +40,36 @@ def check_config(i: int, levels: np.ndarray, betas: np.ndarray, costs: tuple[flo
             "V_identically_zero_brute": bool(np.all(ent.V == 0.0))}
 
 
+def histogram_by_cost_triple(cfgs: list) -> pd.DataFrame:
+    """Contact-set size histogram of the node formula over all configurations for each cost triple (sensitivity to the pairing)."""
+    combos = cost_combinations()
+    counts = np.zeros((len(combos), 4), dtype=int)
+    for levels, betas in cfgs:
+        sol = solve_exit(levels, betas)
+        supports = levels[betas > 0]
+        for k, (eps, eps_p, eps0) in enumerate(combos):
+            W_nodes = premium_at_nodes(sol, supports, eps, eps_p, eps0) if len(supports) else np.empty(0)
+            counts[k, len(node_formula(sol.f, sol.x, supports, W_nodes)[1])] += 1
+    return pd.DataFrame([{"eps": c[0], "eps_prime": c[1], "eps0": c[2], **{f"contacts_{j}": int(counts[k, j]) for j in range(4)}}
+                         for k, c in enumerate(combos)])
+
+
+def seed_sweep(seeds: tuple[int, ...]) -> pd.DataFrame:
+    """Contact-set size histogram of the node formula (costs cycled over the 18 combinations) for several RNG seeds."""
+    combos = cost_combinations()
+    rows = []
+    for seed in seeds:
+        cfgs = random_configs(config.EXP8_N_CONFIGS, config.EXP8_N_LEVELS, config.EXP8_LEVEL_RANGE, config.EXP8_ABS_BETA_RANGE, seed)
+        counts = [0, 0, 0, 0]
+        for i, (levels, betas) in enumerate(cfgs):
+            sol = solve_exit(levels, betas)
+            supports = levels[betas > 0]
+            W_nodes = premium_at_nodes(sol, supports, *combos[i % len(combos)]) if len(supports) else np.empty(0)
+            counts[len(node_formula(sol.f, sol.x, supports, W_nodes)[1])] += 1
+        rows.append({"seed": seed, **{f"contacts_{j}": c for j, c in enumerate(counts)}})
+    return pd.DataFrame(rows)
+
+
 def run() -> None:
     cfgs = random_configs(config.EXP8_N_CONFIGS, config.EXP8_N_LEVELS, config.EXP8_LEVEL_RANGE, config.EXP8_ABS_BETA_RANGE, config.EXP8_SEED)
     combos = cost_combinations()
@@ -55,6 +85,8 @@ def run() -> None:
     by_cost = df.assign(empty=df["n_contacts_formula"] == 0)
     diag = pd.concat([by_cost.groupby(c)["empty"].mean().rename("empty_fraction").reset_index().rename(columns={c: "level"}).assign(cost=c)
                       for c in ("eps", "eps_prime", "eps0")])[["cost", "level", "empty_fraction"]]
+    save_table(histogram_by_cost_triple(cfgs), "exp8_hist_by_cost_triple")
+    save_table(seed_sweep(config.EXP8_SWEEP_SEEDS), "exp8_seed_sweep")
     save_table(df, "exp8_configs"), save_table(pd.DataFrame([summary]), "exp8_summary"), save_table(diag, "exp8_empty_by_cost")
     pd.set_option("display.width", 250)
     print(summary); print(diag.to_string())

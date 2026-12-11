@@ -1,2 +1,2 @@
-max_abs_diff_brute_all_cases,max_abs_diff_brute_scan,scan_b_strictly_increasing_a_strictly_decreasing_in_beta_H,scan_b_range,scan_a_range,scan_first_point_distance_to_corner,regime_C_rows_all_band_aH_H,regime_C_max_vprime_gap_to_VpH,regime_C_all_vprime_below_1
+max_abs_diff_brute_all_cases,max_abs_diff_brute_scan,scan_b_strictly_increasing_a_strictly_decreasing_in_beta_H,scan_b_range,scan_a_range,scan_first_point_distance_to_corner,regime_C_same_band_for_all_beta_H_below_threshold,regime_C_max_vprime_gap_to_VpH,regime_C_all_vprime_below_1
 1.046636932e-05,1.032211288e-05,True,"(1.162750, 1.460525) within (H, b_1)=(1.15, 1.465402)","(0.627137, 0.700146) within (a_1, a_H)=(0.625261, 0.700309)",0.01274960355,True,2.725930592e-12,True
